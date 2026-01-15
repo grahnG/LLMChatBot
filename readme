@@ -1,0 +1,53 @@
+Context-Based Chatbot using Mistral (LLM)
+
+This project implements a context-based chatbot using the Mistral-7B language model.
+The chatbot answers questions strictly based on a provided context and does not introduce information outside of that context.
+
+The project was developed as part of a university laboratory assignment in Artificial Intelligence (ID1214)
+
+Key Features:
+- Uses Mistral-7B-v0.3 from Hugging Face
+- Context-restricted question answering
+- Reduces hallucinations through strict prompt rules
+- Implemented using Transformers and LangChain
+- Runs on GPU (T4 recommended) using 4-bit quantization
+
+Requirements:
+- Python 3.9 or later
+- Google Colab (recommended)
+- NVIDIA T4 GPU
+- Hugging Face account with access to the Mistral model
+- Hugging Face Access
+
+Mistral is a gated model:
+- Visit https://huggingface.co/mistralai/Mistral-7B-v0.3
+- Log in to your Hugging Face account
+- Accept the model terms
+- You will then be able to use the model
+
+How to Run the Chatbot:
+- Open the notebook in Google Colab
+- Enable GPU:
+Runtime → Change runtime type → Hardware accelerator → T4 GPU
+- Verify GPU availability by running:
+nvidia-smi
+- Install required libraries:
+pip install -q -U langchain transformers bitsandbytes accelerate langchain_community langchain_core langchain_huggingface
+- Log in to Hugging Face:
+huggingface-cli login
+- Paste your Hugging Face access token when prompted.
+- Run the notebook
+- Load the Mistral-7B model
+- Provide a context text
+- Ask questions related to the context
+- If the answer is not present in the context, the chatbot will respond with:
+The context does not provide this information.
+
+How It Works:
+- A strict prompt template ensures answers are based only on the provided context
+- LangChain handles prompt execution
+- Transformers manages model loading and inference
+- Quantization allows efficient execution on limited GPU memory
+
+Disclaimer
+This chatbot is intended for educational purposes only.
